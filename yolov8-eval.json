@@ -1,0 +1,17 @@
+{
+  "model": "yolov8n.pt",
+  "data": "datasets/vehicles-coco-ids/data.yaml",
+  "split": "val",
+  "image_size": 320,
+  "device": "cpu",
+  "precision": 0.8885614313353799,
+  "recall": 0.41071428571428575,
+  "mAP50": 0.5370146573480877,
+  "mAP50_95": 0.4234112308289653,
+  "inference_ms": 607.9647926249834,
+  "inference_fps": 1.6448320891779655,
+  "preprocess_ms": 3.7369475000446073,
+  "postprocess_ms": 7.472032249978611,
+  "torch": "2.7.1+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

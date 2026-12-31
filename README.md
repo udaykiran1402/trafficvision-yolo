@@ -2,6 +2,8 @@
 
 An end-to-end computer vision project for vehicle detection, classification, counting, and multi-object tracking. It supports pretrained **YOLOv8** and **YOLO11**, with a configurable training pipeline, a Streamlit dashboard, and reproducible evaluation.
 
+**Live demo:** [trafficvision-udaykiran.streamlit.app](https://trafficvision-udaykiran.streamlit.app/)
+
 ## Features
 
 - Identify five vehicle classes: car, truck, bus, motorcycle, bicycle.
@@ -70,7 +72,7 @@ Check [validation report](VALIDATION.md) for the experimental results and limita
 
 ## Deploy on Streamlit Community Cloud
 
-Select this repository, branch `main`, entry point `app.py`; use Python 3.12 if supported. The CPU requirements and system packages are included. The first inference may be slow while fetching weights. No API credentials are needed for pretrained inference.
+Select this repository, branch `main`, entry point `app.py`; use Python 3.12 if supported. The CPU requirements and system packages are included. Pretrained inference is deployed and verified; the custom experimental checkpoint can be enabled on a trusted local host using the environment variable above. The first inference may be slow while fetching weights. No API credentials are needed for pretrained inference.
 
 ## Responsible use
 

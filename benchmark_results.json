@@ -1,0 +1,65 @@
+[
+  {
+    "model": "YOLOv8 nano",
+    "weights": "yolov8n.pt",
+    "device": "cpu",
+    "imgsz": 320,
+    "iterations": 10,
+    "source": "000000000247.jpg",
+    "counts": {},
+    "mean_ms": 338.01540259999,
+    "median_ms": 277.0627405000141,
+    "fps": 2.95844506584041,
+    "track_ids_by_frame": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "unique_tracks": {},
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "model": "YOLO11 nano",
+    "weights": "yolo11n.pt",
+    "device": "cpu",
+    "imgsz": 320,
+    "iterations": 10,
+    "source": "000000000247.jpg",
+    "counts": {
+      "truck": 1,
+      "car": 1
+    },
+    "mean_ms": 185.06672889999436,
+    "median_ms": 167.52165299999433,
+    "fps": 5.403456396208181,
+    "track_ids_by_frame": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "unique_tracks": {
+      "truck": 1,
+      "car": 1
+    },
+    "torch": "2.7.1+cpu"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "model": "runs/detect/runs/train/vehicle-lowmem/weights/best.pt",
+  "data": "datasets/vehicles/data.yaml",
+  "split": "val",
+  "image_size": 256,
+  "device": "cpu",
+  "precision": 0.6767781282375227,
+  "recall": 0.41071428571428575,
+  "mAP50": 0.47145783543871633,
+  "mAP50_95": 0.40892322841055756,
+  "inference_ms": 439.653089250001,
+  "inference_fps": 2.274520581001462,
+  "preprocess_ms": 3.2827016249967755,
+  "postprocess_ms": 7.0703603749961985,
+  "torch": "2.7.1+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}
