@@ -4,6 +4,12 @@ An end-to-end computer vision project for vehicle detection, classification, cou
 
 **Live demo:** [trafficvision-udaykiran.streamlit.app](https://trafficvision-udaykiran.streamlit.app/)
 
+## Detection examples
+
+![Custom YOLO11 predictions on selected Roboflow test images](assets/detection-examples.jpg)
+
+*Actual custom-model predictions at 320 px, confidence 0.25. These selected examples illustrate the interface; the full test-set metrics below include failures and missed detections.*
+
 ## Features
 
 - Identify five vehicle classes: car, truck, bus, motorcycle, bicycle.
@@ -62,6 +68,35 @@ python benchmark.py --image path/to/traffic.jpg
 ```
 Precision, recall and mAP require ground-truth labels. Inference FPS is 1000 / measured inference milliseconds; excludes video capture and display. Track IDs are not physical vehicle identities, and occlusion can fragment tracks. Evaluation results are limited to the specific dataset, checkpoint, image size and hardware.
 
+### Held-out test results
+
+| Metric | Custom YOLO11n |
+|---|---:|
+| Training / validation / test images | 320 / 96 / 175 |
+| Vehicle annotations (all splits) | 2,653 |
+| Precision | 34.69% |
+| Recall | 41.39% |
+| mAP@0.50 | 36.61% |
+| mAP@0.50:0.95 | 23.89% |
+| Inference latency | 222.67 ms/image |
+| Inference-only throughput | 4.49 FPS |
+
+**Evaluation configuration:** two training epochs, 320 px, CPU, batch 4. Results are a baseline, not production accuracy. The test split is source-defined and may contain similar camera views.
+
+### Ground truth vs. model predictions
+
+| Ground truth annotations | Custom model predictions |
+|---|---|
+| ![Ground truth vehicle bounding boxes](assets/val_batch0_labels.jpg) | ![Predicted vehicle bounding boxes and confidence](assets/val_batch0_pred.jpg) |
+
+### Evaluation visuals
+
+| Precision–recall curve | Confusion matrix |
+|---|---|
+| ![Measured precision recall curves by class](assets/BoxPR_curve.svg) | ![Measured detection confusion matrix](assets/confusion_matrix.svg) |
+
+[Training loss and metrics plot](assets/training-results.svg) · [Raw evaluation JSON](roboflow_evaluation.json) · [Training history CSV](roboflow_training_results.csv) · [Dataset manifest](roboflow_manifest.json)
+
 ## Test
 ```bash
 pip install pytest
@@ -74,6 +109,22 @@ Check [validation report](VALIDATION.md) for the experimental results and limita
 ## Deploy on Streamlit Community Cloud
 
 Select this repository, branch `main`, entry point `app.py`; use Python 3.12 if supported. The CPU requirements and system packages are included. Pretrained inference is deployed and verified. The included custom Roboflow checkpoint is automatically selectable in the dashboard. The first inference may be slow while fetching weights. No API credentials are needed for pretrained inference.
+
+## Repository guide
+
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit dashboard and inputs |
+| `engine.py`, `counting.py` | Detection, ByteTrack tracking and counting |
+| `prepare_roboflow.py`, `dataset.py` | Dataset filtering, annotation validation and preparation |
+| `train.py`, `evaluate.py`, `benchmark.py` | Training, labelled-data evaluation and runtime benchmark |
+| `roboflow-yolo11n.pt` | Custom trained checkpoint |
+| `assets/` | Actual annotated test examples and evaluation plots |
+| `ROBOFLOW.md`, `VALIDATION.md` | Dataset provenance, reproduction and validation evidence |
+
+## Dataset attribution
+
+Illustrative test images are from [Traffic-Vehicle v2 by Krissz](https://universe.roboflow.com/krissz/traffic-vehicle-7lcvb/dataset/2), distributed through Roboflow Universe under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: resized, tiled and annotated with bounding boxes, class labels and scores. The source filenames of selected examples are in [example-sources.json](assets/example-sources.json). The complete dataset is not redistributed in this repository.
 
 ## Responsible use
 

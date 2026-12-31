@@ -1,0 +1,49 @@
+{
+  "source": "Roboflow Universe / krissz / traffic-vehicle-7lcvb / v2",
+  "license": "CC BY 4.0",
+  "split": "test",
+  "model": "roboflow-yolo11n.pt",
+  "confidence_threshold": 0.25,
+  "image_size": 320,
+  "examples": [
+    {
+      "filename": "-0471C451-8CA5-4CEA-8EFD-3B0F147BF4B7-png_jpg.rf.d67d74e9c1b04cec9078c78a1d22c4df.jpg",
+      "predicted_counts": {
+        "car": 1
+      }
+    },
+    {
+      "filename": "-_png_jpg.rf.a23defcecaa30f3269c49415154e22c7.jpg",
+      "predicted_counts": {
+        "bus": 1,
+        "car": 1
+      }
+    },
+    {
+      "filename": "Vehicle555_jpg.rf.2d84e406d002a9fca53360be472695bd.jpg",
+      "predicted_counts": {
+        "truck": 1,
+        "motorcycle": 2,
+        "car": 5,
+        "bicycle": 1,
+        "bus": 1
+      }
+    },
+    {
+      "filename": "Vehicle716_jpg.rf.98ba77b95b7d7bcae6ed4bc4af5d9976.jpg",
+      "predicted_counts": {
+        "bus": 1,
+        "car": 3,
+        "bicycle": 4,
+        "truck": 1,
+        "motorcycle": 1
+      }
+    }
+  ],
+  "ground_truth_and_prediction_batch": [
+    "-0471C451-8CA5-4CEA-8EFD-3B0F147BF4B7-png_jpg.rf.d67d74e9c1b04cec9078c78a1d22c4df.jpg",
+    "-0585CFA0-7CD6-45D3-B7EB-1A109425F90D-png_jpg.rf.5ff7b21c96c734e5fae58b8a596e6ea5.jpg",
+    "-1058CFB8-55AA-4270-937C-FAB55C49F17A-png_jpg.rf.2e97e3887380ff48befdd56461575f0b.jpg",
+    "-192C4A31-07E9-4438-9D0D-63CF545747C8-png_jpg.rf.23702126fd432ca7906dd01170016d6c.jpg"
+  ]
+}

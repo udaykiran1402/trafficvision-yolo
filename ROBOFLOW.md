@@ -22,7 +22,7 @@ unzip coco128.zip -d datasets
 python dataset.py coco --source datasets/coco128 --output datasets/vehicles
 python dataset.py validate --root datasets/vehicles
 ```
-The script filters and remaps the original COCO class IDs, preserves human-provided vehicle boxes, includes some negative/background images, and uses a deterministic split. Labels consist of class ID and normalized x center, y center, width, height. COCO128 is extremely small and overlaps the pretraining domain. Do not interpret its metrics as generalization or production accuracy. Refer to COCO source image licenses before redistributing images. No dataset images are committed.
+The script filters and remaps the original COCO class IDs, preserves human-provided vehicle boxes, includes some negative/background images, and uses a deterministic split. Labels consist of class ID and normalized x center, y center, width, height. COCO128 is extremely small and overlaps the pretraining domain. Do not interpret its metrics as generalization or production accuracy. Refer to COCO source image licenses before redistributing images. No full dataset is committed.
 
 ## Verified Roboflow Universe experiment
 
@@ -30,7 +30,7 @@ Dataset: [Traffic-Vehicle v2](https://universe.roboflow.com/krissz/traffic-vehic
 
 We preserve the source split and remap Bicycle, Bus, Car, Motorcycle and Truck to canonical five vehicle classes. We exclude Traffic-light, convert polygon annotations to enclosing bounding boxes, and reject malformed labels. Exact image byte duplicates are removed, giving priority to the test split and then validation. The process checks normalized YOLO coordinates; near-duplicate scenes are not automatically checked.
 
-The CPU experiment selects 320 training images and 96 validation images (with extra representation of rarer classes); all 175 test images are retained. See `roboflow_manifest.json` for measured counts. Dataset images are not redistributed in the code repository. The pretrained checkpoint is the official YOLO11n model.
+The CPU experiment selects 320 training images and 96 validation images (with extra representation of rarer classes); all 175 test images are retained. See `roboflow_manifest.json` for measured counts. The full dataset is not redistributed in the code repository; only small attributed evaluation examples are included in assets/. The pretrained checkpoint is the official YOLO11n model.
 
 ```bash
 python prepare_roboflow.py --archive Traffic-Vehicle.v2i.yolov8.zip --output datasets/roboflow-vehicles --train-limit 320 --val-limit 96
