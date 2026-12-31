@@ -1,0 +1,18 @@
+{
+  "model": "runs/detect/runs/train/roboflow-vehicles-v2/weights/best.pt",
+  "data": "datasets/roboflow-vehicles/data.yaml",
+  "split": "test",
+  "image_size": 320,
+  "batch_size": 4,
+  "device": "cpu",
+  "precision": 0.3468607267013463,
+  "recall": 0.41388870913567466,
+  "mAP50": 0.3661099776281348,
+  "mAP50_95": 0.23892208965087214,
+  "inference_ms": 222.6715842057222,
+  "inference_fps": 4.490918783225246,
+  "preprocess_ms": 1.835304765720918,
+  "postprocess_ms": 4.602709034276943,
+  "torch": "2.7.1+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

@@ -36,6 +36,6 @@ The CPU experiment selects 320 training images and 96 validation images (with ex
 python prepare_roboflow.py --archive Traffic-Vehicle.v2i.yolov8.zip --output datasets/roboflow-vehicles --train-limit 320 --val-limit 96
 python train.py --data datasets/roboflow-vehicles/data.yaml --model yolo11n.pt --epochs 2 --imgsz 320 --batch 4 --freeze 10 --name roboflow-vehicles-v2
 # Use actual trained best.pt path printed by the trainer:
-python evaluate.py --data datasets/roboflow-vehicles/data.yaml --model runs/detect/runs/train/roboflow-vehicles-v2/weights/best.pt --imgsz 320 --split test
+python evaluate.py --data datasets/roboflow-vehicles/data.yaml --model runs/detect/runs/train/roboflow-vehicles-v2/weights/best.pt --imgsz 320 --batch 4 --split test --output roboflow_evaluation.json
 ```
 To use all non-duplicate source images, pass `--train-limit 0 --val-limit 0` and use a fresh output directory. A GPU is recommended for longer experiments.

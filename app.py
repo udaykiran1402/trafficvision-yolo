@@ -1,6 +1,7 @@
 """TrafficVision | Browser dashboard for YOLO vehicle analytics."""
 import csv
 import io
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -16,9 +17,9 @@ st.title("TrafficVision")
 st.caption("Vehicle detection · Multi-object tracking · Traffic analytics")
 st.sidebar.header("Detection settings")
 available_models=dict(MODELS)
-custom=os.environ.get("TRAFFICVISION_CUSTOM_WEIGHTS")
+custom=os.environ.get("TRAFFICVISION_CUSTOM_WEIGHTS") or ("roboflow-yolo11n.pt" if Path("roboflow-yolo11n.pt").is_file() else None)
 if custom and Path(custom).is_file() and Path(custom).suffix==".pt":
-    available_models["Custom trained YOLO"]=custom
+    available_models["Custom trained YOLO11 (traffic)"]=custom
 weights=available_models[st.sidebar.selectbox("Model",list(available_models),index=1)]
 confidence = st.sidebar.slider("Confidence threshold",.1,.9,.35,.05)
 size = st.sidebar.select_slider("Inference resolution",options=[320,416,640],value=640)
@@ -126,5 +127,17 @@ try:
             if shot: image_panel(shot.getvalue())
 except Exception as e:
     st.error(f"Unable to process input: {e}")
+evaluation=Path(__file__).with_name("roboflow_evaluation.json")
+if evaluation.exists():
+    try:
+        report=json.loads(evaluation.read_text())
+        with st.expander("Custom YOLO11 validation metrics"):
+            st.caption("Roboflow Traffic-Vehicle v2 • held-out test split • CPU experiment")
+            cols=st.columns(4)
+            for col,key,label in zip(cols,["precision","recall","mAP50","mAP50_95"],["Precision","Recall","mAP50","mAP50–95"]):
+                col.metric(label,f"{report[key]:.1%}")
+            st.caption("Experimental results on a source-defined test split; repeated camera views and annotation noise can limit generalization.")
+    except (OSError,ValueError,KeyError):
+        st.warning("Evaluation report unavailable.")
 st.divider()
 st.caption("Counts are estimates. Track fragmentation, occlusion, camera angle and lighting can affect results. The app does not persist uploaded media to permanent storage.")

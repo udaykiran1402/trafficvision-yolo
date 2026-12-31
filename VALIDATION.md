@@ -33,7 +33,7 @@ Same real COCO image (000000000247.jpg), CPU, 320 px, 10 timed runs after warm-u
 
 YOLO11 returned stable IDs across five repeated-frame calls. YOLOv8 returned no detections at this confidence on that image; no comparative accuracy claim can be made from a single image. Live webcam hardware and real-world multi-camera video tracking have not been verified in the execution environment.
 
-The Roboflow guide and export script are implemented; no external Roboflow export or new human annotation session was performed. COCO labels were used for the initial trained model.
+COCO labels were used for the initial trained model. The subsequent Roboflow experiment uses an existing labelled public dataset; no new human annotation session was performed.
 
 ## Reproduction
 ```bash
@@ -61,3 +61,30 @@ Additional live checks:
 - YOLO11, 320 px, 10-frame repeated-image video: 2 unique tracks, 0 crossings, 27.9 ms mean model-call latency (35.9 FPS equivalent). Repeated frames and small sample; not a real-world FPS guarantee.
 - YOLOv8, 640 px, confidence 0.25, official Ultralytics bus example: 1 bus, 85.6 ms model-call latency (11.7 FPS equivalent).
 - WebRTC and camera snapshot controls loaded successfully; a physical webcam stream was not tested.
+
+## Roboflow Traffic-Vehicle v2 — custom YOLO11 experiment
+
+The [source dataset](https://universe.roboflow.com/krissz/traffic-vehicle-7lcvb/dataset/2) (Krissz, CC BY 4.0) contains 1,896 original images. The CPU experiment uses 591 images and 2,653 boxes: 320 train (1,446 boxes), 96 validation (494 boxes), and all 175 source test images (713 boxes). Exact image hashes do not overlap between the three splits. Source annotation quality and repeated camera scenes remain limitations.
+
+YOLO11n transfer learning: 2 epochs, 320 px, batch 4, 10 frozen layers, CPU. Validation mAP50 increased from 27.85% to 34.42%. The selected best checkpoint was then evaluated on the reserved source test split.
+
+| Metric | Test result |
+|---|---:|
+| Precision | 34.69% |
+| Recall | 41.39% |
+| mAP@0.50 | 36.61% |
+| mAP@0.50:0.95 | 23.89% |
+| Inference latency | 222.67 ms/image |
+| Inference throughput | 4.49 FPS |
+
+| Class | Test instances | mAP50 (rounded) |
+|---|---:|---:|
+| Bicycle | 78 | 14.6% |
+| Car | 314 | 64.1% |
+| Motorcycle | 156 | 27.2% |
+| Bus | 112 | 47.7% |
+| Truck | 53 | 29.4% |
+
+This short CPU run is a reproducible demonstration, not a production-quality detector. More epochs, GPU training, scene-grouped splits and annotation review are recommended. This is bounding-box detection, not separate image-level classification. FPS uses the internal inference timer (not full pipeline throughput). No comparison against pretrained models on this test set has been made.
+
+Artifacts: [test metrics](roboflow_evaluation.json), [training history](roboflow_training_results.csv), [dataset manifest](roboflow_manifest.json), [reproduction](ROBOFLOW.md).
