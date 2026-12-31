@@ -23,3 +23,19 @@ python dataset.py coco --source datasets/coco128 --output datasets/vehicles
 python dataset.py validate --root datasets/vehicles
 ```
 The script filters and remaps the original COCO class IDs, preserves human-provided vehicle boxes, includes some negative/background images, and uses a deterministic split. Labels consist of class ID and normalized x center, y center, width, height. COCO128 is extremely small and overlaps the pretraining domain. Do not interpret its metrics as generalization or production accuracy. Refer to COCO source image licenses before redistributing images. No dataset images are committed.
+
+## Verified Roboflow Universe experiment
+
+Dataset: [Traffic-Vehicle v2](https://universe.roboflow.com/krissz/traffic-vehicle-7lcvb/dataset/2), by Krissz, Roboflow Universe; CC BY 4.0. The supplied dataset ZIP contained 1,896 images (1,349 train, 372 valid, 175 test) with six classes.
+
+We preserve the source split and remap Bicycle, Bus, Car, Motorcycle and Truck to canonical five vehicle classes. We exclude Traffic-light, convert polygon annotations to enclosing bounding boxes, and reject malformed labels. Exact image byte duplicates are removed, giving priority to the test split and then validation. The process checks normalized YOLO coordinates; near-duplicate scenes are not automatically checked.
+
+The CPU experiment selects 320 training images and 96 validation images (with extra representation of rarer classes); all 175 test images are retained. See `roboflow_manifest.json` for measured counts. Dataset images are not redistributed in the code repository. The pretrained checkpoint is the official YOLO11n model.
+
+```bash
+python prepare_roboflow.py --archive Traffic-Vehicle.v2i.yolov8.zip --output datasets/roboflow-vehicles --train-limit 320 --val-limit 96
+python train.py --data datasets/roboflow-vehicles/data.yaml --model yolo11n.pt --epochs 2 --imgsz 320 --batch 4 --freeze 10 --name roboflow-vehicles-v2
+# Use actual trained best.pt path printed by the trainer:
+python evaluate.py --data datasets/roboflow-vehicles/data.yaml --model runs/detect/runs/train/roboflow-vehicles-v2/weights/best.pt --imgsz 320 --split test
+```
+To use all non-duplicate source images, pass `--train-limit 0 --val-limit 0` and use a fresh output directory. A GPU is recommended for longer experiments.
