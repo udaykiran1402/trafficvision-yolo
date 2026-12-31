@@ -1,0 +1,54 @@
+{
+  "classes": [
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck"
+  ],
+  "source": "Roboflow Universe / krissz / traffic-vehicle-7lcvb / v2",
+  "license": "CC BY 4.0",
+  "original_splits": {
+    "test": 175,
+    "val": 372,
+    "train": 1349
+  },
+  "selected_splits": {
+    "test": {
+      "images": 175,
+      "boxes": 713,
+      "class_counts": {
+        "bicycle": 78,
+        "car": 314,
+        "motorcycle": 156,
+        "bus": 112,
+        "truck": 53
+      }
+    },
+    "val": {
+      "images": 96,
+      "boxes": 494,
+      "class_counts": {
+        "bicycle": 70,
+        "car": 230,
+        "motorcycle": 89,
+        "bus": 54,
+        "truck": 51
+      }
+    },
+    "train": {
+      "images": 320,
+      "boxes": 1446,
+      "class_counts": {
+        "bicycle": 158,
+        "car": 732,
+        "motorcycle": 282,
+        "bus": 158,
+        "truck": 116
+      }
+    }
+  },
+  "removed_duplicate_images": 2,
+  "excluded_class_boxes": 174,
+  "polygon_to_box": 78
+}
